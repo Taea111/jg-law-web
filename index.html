@@ -577,25 +577,25 @@ kbd {font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);border:1
 /* ===== JG Brutal theme (JG시리즈 공통, 2026-11-18): yellow ground, white boxes, 3px black lines, hard shadows,
    no rounded corners, light only. Overrides the tokens and boxes above. BY JG ===== */
 :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
-  --surface-100:#FFFFFF; --surface-200:#FFD84D; --ink:#111111; --ink-muted:#333333; --line:#111111;
+  --surface-100:#FFFFFF; --surface-200:#F2F2F2; --ink:#111111; --ink-muted:#333333; --line:#111111;
   --brand:#111111; --soft-brand:#A9D4FF; --on-brand:#FFFFFF; --danger:#B3001B;
-  --local:#0B6B2E; --local-line:#111111; --local-soft:#9BE7B4; --mark:#FFE98A; --mark-ink:#111111;
-  --warn:#7A4F00; --warn-soft:#FFE98A; --head:#111111; --head-ink:#111111; color-scheme:light;
+  --local:#0B6B2E; --local-line:#111111; --local-soft:#9BE7B4; --mark:#E6E6E6; --mark-ink:#111111;
+  --warn:#333333; --warn-soft:#E6E6E6; --head:#111111; --head-ink:#111111; color-scheme:light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --surface-100:#FFFFFF; --surface-200:#FFD84D; --ink:#111111; --ink-muted:#333333; --line:#111111;
+  --surface-100:#FFFFFF; --surface-200:#F2F2F2; --ink:#111111; --ink-muted:#333333; --line:#111111;
   --brand:#111111; --soft-brand:#A9D4FF; --on-brand:#FFFFFF; --danger:#B3001B;
-  --local:#0B6B2E; --local-line:#111111; --local-soft:#9BE7B4; --mark:#FFE98A; --mark-ink:#111111;
-  --warn:#7A4F00; --warn-soft:#FFE98A; --head:#111111; --head-ink:#111111; color-scheme:light; } }
-html, body { background:#FFD84D; }
+  --local:#0B6B2E; --local-line:#111111; --local-soft:#9BE7B4; --mark:#E6E6E6; --mark-ink:#111111;
+  --warn:#333333; --warn-soft:#E6E6E6; --head:#111111; --head-ink:#111111; color-scheme:light; } }
+html, body { background:#FFFFFF; }
 body *:not(svg):not(svg *) { border-radius:0 !important; }
 a { color:#111111; font-weight:700; }
 :focus-visible { outline:3px solid #A9D4FF; outline-offset:2px; }
 .topbar { background:#111111; color:#FFFFFF; box-shadow:none; border-bottom:3px solid #111111; }
-.mark-logo { background:#FFD84D; color:#111111; border:3px solid #FFD84D; }
+.mark-logo { background:#FFFFFF; color:#111111; border:3px solid #111111; }
 .topbar .ghost, .topbar .secondary { background:#FFFFFF; color:#111111; border:3px solid #FFFFFF; box-shadow:none; }
 .topbar .ghost:hover, .topbar .secondary:hover { background:#A9D4FF; border-color:#A9D4FF; }
-.head-counts .total { background:#FFD84D; color:#111111; }
+.head-counts .total { background:#FFFFFF; color:#111111; border:2px solid #111111; }
 .page-nav { background:#FFFFFF; border-bottom:3px solid #111111; }
 .page-nav button { color:#333333; border-bottom:4px solid transparent; }
 .page-nav button[aria-selected="true"] { background:#111111; color:#FFFFFF; border-bottom-color:#111111; }
@@ -618,8 +618,8 @@ input[type="text"], input[type="search"], input:not([type]), select, textarea { 
 .type-chips button[aria-pressed="true"], .filter-chip[aria-pressed="true"], .kinds button[aria-pressed="true"], .kinds button[aria-selected="true"] { background:#111111; color:#FFFFFF; border-color:#111111; }
 .type-badge { border:2px solid #111111; }
 .table-wrap th, .table-wrap td { border:2px solid #111111; }
-.table-wrap th { background:#FFE98A; }
-mark { background:#FFE98A; color:#111111; outline:2px solid #111111; }
+.table-wrap th { background:#F2F2F2; }
+mark { background:#E6E6E6; color:#111111; outline:2px solid #111111; }
 .gw-msg.me .gw-bubble { background:#111111; color:#FFFFFF; border:3px solid #111111; }
 .gw-msg.ai .gw-bubble { background:#FFFFFF; color:#111111; border:3px solid #111111; box-shadow:4px 4px 0 #111111; }
 .ask-dock { background:#FFFFFF; border-top:3px solid #111111; box-shadow:none; }
