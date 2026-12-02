@@ -689,6 +689,9 @@ dialog::backdrop { background:rgba(17,17,17,.55); }
 :root .g-node circle, :root[data-theme="dark"] .g-node circle, :root:not([data-theme="light"]) .g-node circle { fill:var(--tb); stroke:#111111; }
 :root .sev-high, :root .sev-medium, :root .sev-low, :root[data-theme="dark"] .sev-high, :root[data-theme="dark"] .sev-medium, :root[data-theme="dark"] .sev-low,
 :root:not([data-theme="light"]) .sev-high, :root:not([data-theme="light"]) .sev-medium, :root:not([data-theme="light"]) .sev-low { --svb:color-mix(in srgb, var(--sv) 18%, #FFFFFF); }
+/* No yellow (user rule 2026-12-02): 규칙 badge/graph node and medium severity off the yellow hue. */
+:root .t-court, :root[data-theme="dark"] .t-court { --tb:#E6E6E6; --tt:#111111; --tl:#111111; }
+:root .sev-medium, :root[data-theme="dark"] .sev-medium { --sv:#C2410C; }
 </style>
 
 <header class="topbar"><div class="topbar-inner">
