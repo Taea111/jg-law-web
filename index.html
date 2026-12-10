@@ -669,6 +669,10 @@ dialog::backdrop { background:rgba(23,35,59,.45); }
   .page-nav button { flex-direction:row; font-size:13.5px; padding:10px 12px; }
   .page-nav .rail-sp { display:none; }
 }
+/* no shadows anywhere (user rule 2026-12-11): lines only */
+*, *::before, *::after { box-shadow:none !important; text-shadow:none !important; }
+.cmp-slot.base { border:2px solid var(--brand); }
+.cmp-hit.in { outline:2px solid var(--brand); outline-offset:-2px; }
 /* graph and compare pages: the search line, headings and help stay at the top while the page scrolls */
 .page-nav { position:sticky; top:0; z-index:30; }
 .sticky-top { top:var(--nav-h, 0px); }
