@@ -574,64 +574,106 @@ kbd {font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);border:1
 }
 @media (prefers-reduced-motion:reduce) {* {scroll-behavior:auto !important;transition:none !important;}}
 
-/* ===== JG Brutal theme (JG시리즈 공통, 2026-11-18): yellow ground, white boxes, 3px black lines, hard shadows,
-   no rounded corners, light only. Overrides the tokens and boxes above. BY JG ===== */
+/* ===== JG design (JG_DESIGN.md, 2026-12-10, mockup 08): light ground, rounded cards, indigo, left rail on wide
+   screens, no shadows, light only. Replaces the 2026-11-18 brutal theme. BY JG ===== */
 :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
-  --surface-100:#FFFFFF; --surface-200:#F2F2F2; --ink:#111111; --ink-muted:#333333; --line:#111111;
-  --brand:#111111; --soft-brand:#A9D4FF; --on-brand:#FFFFFF; --danger:#B3001B;
-  --local:#0B6B2E; --local-line:#111111; --local-soft:#9BE7B4; --mark:#E6E6E6; --mark-ink:#111111;
-  --warn:#333333; --warn-soft:#E6E6E6; --head:#111111; --head-ink:#111111; color-scheme:light;
+  --surface-100:#ffffff; --surface-200:#f5f7fb; --ink:#17233b; --ink-muted:#5b6b84; --line:#e3e8f2;
+  --brand:#3b44b5; --soft-brand:#e4e5fa; --on-brand:#ffffff; --danger:#b3372c; --tile:#f2f2fe;
+  --local:#1d7a4b; --local-line:#b9dfc9; --local-soft:#dff0e6; --mark:#e4e5fa; --mark-ink:#3b44b5;
+  --warn:#a87405; --warn-soft:#f7ecd2; --head:#ffffff; --head-ink:#3b44b5; --rail-w:88px; color-scheme:light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --surface-100:#FFFFFF; --surface-200:#F2F2F2; --ink:#111111; --ink-muted:#333333; --line:#111111;
-  --brand:#111111; --soft-brand:#A9D4FF; --on-brand:#FFFFFF; --danger:#B3001B;
-  --local:#0B6B2E; --local-line:#111111; --local-soft:#9BE7B4; --mark:#E6E6E6; --mark-ink:#111111;
-  --warn:#333333; --warn-soft:#E6E6E6; --head:#111111; --head-ink:#111111; color-scheme:light; } }
-html, body { background:#FFFFFF; }
-body *:not(svg):not(svg *) { border-radius:0 !important; }
-a { color:#111111; font-weight:700; }
-:focus-visible { outline:3px solid #A9D4FF; outline-offset:2px; }
-.topbar { background:#111111; color:#FFFFFF; box-shadow:none; border-bottom:3px solid #111111; }
-.mark-logo { background:#FFFFFF; color:#111111; border:3px solid #111111; }
-.topbar .ghost, .topbar .secondary { background:#FFFFFF; color:#111111; border:3px solid #FFFFFF; box-shadow:none; }
-.topbar .ghost:hover, .topbar .secondary:hover { background:#A9D4FF; border-color:#A9D4FF; }
-.head-counts .total { background:#FFFFFF; color:#111111; border:2px solid #111111; }
-.page-nav { background:#FFFFFF; border-bottom:3px solid #111111; }
-.page-nav button { color:#333333; border-bottom:4px solid transparent; }
-.page-nav button[aria-selected="true"] { background:#111111; color:#FFFFFF; border-bottom-color:#111111; }
-.page-nav button:hover { background:#A9D4FF; color:#111111; }
-.primary { background:#111111; color:#FFFFFF; border:3px solid #111111; box-shadow:4px 4px 0 #111111; }
-.primary:hover { background:#333333; }
-.secondary, .ghost { background:#FFFFFF; color:#111111; border:3px solid #111111; box-shadow:4px 4px 0 #111111; font-weight:700; }
-.secondary:hover, .ghost:hover { background:#A9D4FF; border-color:#111111; }
-.primary:active, .secondary:active, .ghost:active { transform:translate(2px,2px); box-shadow:2px 2px 0 #111111; }
-button:disabled { opacity:1; color:#8A8A8A; border-color:#8A8A8A; box-shadow:none; }
-.panel, .case-panel, .g-detail, .ai-box, .conf-card, .cmp-slot, .lib-sum { background:#FFFFFF; border:3px solid #111111; box-shadow:7px 7px 0 #111111; }
-.search-area { border:3px solid #111111; box-shadow:7px 7px 0 #111111; }
-.search-area:focus-within { border-color:#111111; background:#FFFFFF; outline:3px solid #A9D4FF; }
-input[type="text"], input[type="search"], input:not([type]), select, textarea { border-color:#111111; }
-.graph-bar input, .cmp-slot-form input, .conf-row input, .lib-head select, .region-row select, .gw-input, .ask-dock textarea, .nb-ask textarea { border:3px solid #111111; background:#FFFFFF; }
-.result { border:2px solid transparent; }
-.result:hover { background:#A9D4FF; }
-.result.active, .result-row.ticked .result { border:3px solid #111111; background:#A9D4FF; }
-.type-chips button, .filter-chip, .kinds button, .sev-filter button, .graph-zoom button, .scroll-btns button { border:2px solid #111111; background:#FFFFFF; color:#111111; }
-.type-chips button[aria-pressed="true"], .filter-chip[aria-pressed="true"], .kinds button[aria-pressed="true"], .kinds button[aria-selected="true"] { background:#111111; color:#FFFFFF; border-color:#111111; }
-.type-badge { border:2px solid #111111; }
-.table-wrap th, .table-wrap td { border:2px solid #111111; }
-.table-wrap th { background:#F2F2F2; }
-mark { background:#E6E6E6; color:#111111; outline:2px solid #111111; }
-.gw-msg.me .gw-bubble { background:#111111; color:#FFFFFF; border:3px solid #111111; }
-.gw-msg.ai .gw-bubble { background:#FFFFFF; color:#111111; border:3px solid #111111; box-shadow:4px 4px 0 #111111; }
-.ask-dock { background:#FFFFFF; border-top:3px solid #111111; box-shadow:none; }
-dialog { border:3px solid #111111; box-shadow:7px 7px 0 #111111; }
-dialog::backdrop { background:rgba(17,17,17,.55); }
-.page-foot { border-top:3px solid #111111; color:#111111; }
-#gwLogin.linked, .topbar #gwLogin.linked { background:#9BE7B4; color:#111111; border-color:#9BE7B4; cursor:default; box-shadow:none; }
+  --surface-100:#ffffff; --surface-200:#f5f7fb; --ink:#17233b; --ink-muted:#5b6b84; --line:#e3e8f2;
+  --brand:#3b44b5; --soft-brand:#e4e5fa; --on-brand:#ffffff; --danger:#b3372c;
+  --local:#1d7a4b; --local-line:#b9dfc9; --local-soft:#dff0e6; --mark:#e4e5fa; --mark-ink:#3b44b5;
+  --warn:#a87405; --warn-soft:#f7ecd2; --head:#ffffff; --head-ink:#3b44b5; color-scheme:light; } }
+html, body { background:var(--surface-200); }
+a { color:var(--brand); }
+:focus-visible { outline:3px solid #b9bdf0; outline-offset:2px; }
+svg.i { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+/* header: title, counts pill, state chip */
+.topbar { background:transparent; color:var(--ink); box-shadow:none; }
+.topbar-inner { max-width:none; padding:18px 26px 8px; }
+.brand strong { font-size:23px; font-weight:800; letter-spacing:-.03em; }
+.brand small { color:var(--ink-muted); font-size:13px; }
+.mark-logo { display:none; }
+.head-counts .total { background:var(--brand); color:#fff; }
+.head-counts .total, .head-counts span { border-radius:99px !important; }
+.type-label { border:0 !important; border-radius:99px; background:#f1f4fa; color:var(--ink-muted); padding:2px 9px; }
+.type-label.local-badge { background:#dff0e6; color:#1d7a4b; }
+.fav-btn.fav-big { border:1px solid var(--line) !important; color:var(--ink-muted); }
+.sync-state { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 14px; border-radius:99px; background:#dff0e6; color:#1d7a4b; font-size:12.5px; font-weight:700; }
+.sync-state::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; }
+.topbar .ghost, .topbar .secondary { background:var(--surface-100); color:var(--ink); border:1px solid var(--line); border-radius:12px; box-shadow:none; }
+.topbar .ghost:hover, .topbar .secondary:hover { background:var(--tile); color:var(--brand); }
+#gwLogin.linked, .topbar #gwLogin.linked { background:#dff0e6; color:#1d7a4b; border-color:#dff0e6; cursor:default; }
+/* left rail (page tabs + help + settings) */
+.page-nav { background:var(--surface-100); border:0; border-right:1px solid var(--line); }
+.page-nav-inner { gap:4px; }
+.page-nav .rail-tile { display:none; }
+.page-nav button { display:flex; flex-direction:column; align-items:center; gap:4px; border:0; border-radius:16px; background:transparent;
+  color:var(--ink-muted); font-weight:700; font-size:12.5px; padding:10px 6px 8px; min-height:0; }
+.page-nav button:hover { background:#f1f4fa; color:var(--ink); }
+.page-nav button[aria-selected="true"] { background:var(--soft-brand); color:var(--brand); border:0; }
+.page-nav .rail-sp { flex:1; }
+/* buttons and inputs */
+.primary { background:var(--brand); color:#fff; border:1px solid var(--brand); border-radius:14px; box-shadow:none; }
+.primary:hover { background:#323ba0; }
+.secondary, .ghost { background:var(--tile); color:var(--brand); border:1px solid var(--soft-brand); border-radius:14px; box-shadow:none; font-weight:700; }
+.secondary:hover, .ghost:hover { background:var(--soft-brand); }
+button:disabled { opacity:.45; }
+.panel, .case-panel, .g-detail, .ai-box, .conf-card, .cmp-slot, .lib-sum { background:var(--surface-100); border:1px solid var(--line); border-radius:22px; box-shadow:none; }
+.search-area { background:var(--surface-100); border:2px solid var(--brand); border-radius:18px; box-shadow:0 0 0 5px var(--tile); padding:6px 6px 6px 10px; }
+.search-area:focus-within { border-color:var(--brand); background:var(--surface-100); box-shadow:0 0 0 5px var(--soft-brand); }
+.search-area #q { border:0; background:transparent; font-size:19px; }
+.search-area .primary { min-width:96px; font-size:17px; }
+input[type="text"], input[type="search"], input:not([type]), select, textarea { border-color:var(--line); border-radius:12px; }
+.graph-bar input, .cmp-slot-form input, .conf-row input, .lib-head select, .region-row select, .gw-input, .ask-dock textarea, .nb-ask textarea { border:1px solid var(--line); border-radius:12px; background:var(--surface-100); }
+/* kinds, filters: pills */
+.kinds button, .type-chips button, .filter-chip, .sev-filter button { border:0; border-radius:99px; background:var(--tile); color:var(--brand); font-weight:700; }
+.kinds button[aria-pressed="true"], .kinds button[aria-selected="true"], .type-chips button[aria-pressed="true"], .filter-chip[aria-pressed="true"] { background:var(--brand); color:#fff; border:0; }
+.kinds button[aria-pressed="true"] small { color:#fff; }
+.graph-zoom button, .scroll-btns button { border:1px solid var(--line); border-radius:12px; background:var(--surface-100); }
+/* results: cards */
+.result { border:1px solid var(--line); border-radius:18px; background:var(--surface-100); padding:16px 18px; }
+.result[class*=" t-"] { border-left:1px solid var(--line); }
+.result:hover { border-color:#c9ccf2; background:var(--surface-100); }
+.result.active, .result-row.ticked .result { border:2px solid var(--brand); background:var(--surface-100); }
+.result-check { accent-color:var(--brand); }
+.type-badge { border:0; border-radius:99px; padding:2px 10px; }
+:root .type-badge, :root .t-law, :root .t-dec, :root .t-rule, :root .t-court, :root .t-prec, :root .t-expc, :root .t-decc, :root .t-adm, :root .t-detc { --tb:var(--soft-brand); --tt:var(--brand); --tl:#c9ccf2; }
+.t-ordin { --tb:#e6eaf0; --tt:#46566e; --tl:#cfd6e0; }
+.g-node circle { fill:var(--tb); stroke:var(--tt); }
+mark { background:var(--soft-brand); color:var(--brand); border-radius:6px; padding:0 2px; font-weight:700; outline:0; }
+.sev-medium { --sv:#a87405; }
+.table-wrap th, .table-wrap td { border:1px solid var(--line); }
+.table-wrap th { background:#f1f4fa; }
+.gw-msg.me .gw-bubble { background:var(--brand); color:#fff; border:0; border-radius:16px; }
+.gw-msg.ai .gw-bubble { background:var(--surface-100); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:none; }
+.ask-dock { background:var(--surface-100); border-top:1px solid var(--line); box-shadow:none; }
+dialog { border:1px solid var(--line); border-radius:22px; box-shadow:0 20px 50px #17233b33; }
+dialog::backdrop { background:rgba(23,35,59,.45); }
+.page-foot { border-top:1px solid var(--line); color:var(--ink-muted); }
+.ext-notice, .data-notice { border-radius:14px; }
+/* wide screens: page tabs become a left rail */
+@media (min-width:811px) {
+  body { padding-left:var(--rail-w); }
+  .page-nav { position:fixed !important; left:0; top:0; bottom:0; width:var(--rail-w); z-index:40; }
+  .page-nav-inner { height:100%; flex-direction:column; align-items:center; padding:16px 0; overflow:visible; max-width:none; }
+  .page-nav .rail-tile { display:grid; place-items:center; width:54px; height:54px; border-radius:17px; background:var(--brand); color:#fff; margin-bottom:16px; }
+  .page-nav .rail-tile svg.i { width:28px; height:28px; }
+  .page-nav button { width:72px; }
+  .main-wrap { max-width:none; padding-left:26px; padding-right:26px; }
+}
+@media (max-width:810px) {
+  .page-nav button { flex-direction:row; font-size:13.5px; padding:10px 12px; }
+  .page-nav .rail-sp { display:none; }
+}
 /* graph and compare pages: the search line, headings and help stay at the top while the page scrolls */
 .page-nav { position:sticky; top:0; z-index:30; }
 .sticky-top { top:var(--nav-h, 0px); }
 .page-stick { position:sticky; top:var(--nav-h, 0px); z-index:20; margin-bottom:14px; }
-#graphStick .graph-help { border-top:2px solid #111111; text-align:left; padding:8px 16px; }
+#graphStick .graph-help { border-top:1px solid var(--line); text-align:left; padding:8px 16px; }
 #cmpPick { max-height:60vh; overflow-y:auto; }
 /* Wide screens: the page itself never scrolls. The header, page tabs and each page's search area stay put;
    only the laws (result list, the opened law) and the graph area scroll inside their own boxes. */
@@ -676,22 +718,14 @@ dialog::backdrop { background:rgba(17,17,17,.55); }
 @media (max-width:810px) { #topFold { display:none; } }
 /* 조문 골라 PDF */
 .pdf-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0; }
-.pdf-bar input { flex:1 1 200px; min-width:0; border:3px solid #111111; padding:6px 10px; }
-.pdf-list { list-style:none; margin:0; padding:0; max-height:52vh; overflow-y:auto; border:3px solid #111111; background:#FFFFFF; }
-.pdf-list li { border-bottom:1px solid #111111; padding:6px 10px; }
+.pdf-bar input { flex:1 1 200px; min-width:0; border:1px solid var(--line); padding:6px 10px; }
+.pdf-list { list-style:none; margin:0; padding:0; max-height:52vh; overflow-y:auto; border:1px solid var(--line); background:#FFFFFF; }
+.pdf-list li { border-bottom:1px solid var(--line); padding:6px 10px; }
 .pdf-list li[hidden] { display:none; }
 .pdf-list label { display:block; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.pdf-list input { width:18px; height:18px; vertical-align:-3px; accent-color:#111111; }
+.pdf-list input { width:18px; height:18px; vertical-align:-3px; accent-color:var(--brand); }
 .pdf-opt { display:block; margin:10px 0; }
 .pdf-actions { display:flex; justify-content:flex-end; }
-/* dark mode is gone in the brutal theme: undo the dark badge colours */
-:root .type-badge, :root[data-theme="dark"] .type-badge, :root:not([data-theme="light"]) .type-badge { background:var(--tb); color:#111111; border-color:#111111; }
-:root .g-node circle, :root[data-theme="dark"] .g-node circle, :root:not([data-theme="light"]) .g-node circle { fill:var(--tb); stroke:#111111; }
-:root .sev-high, :root .sev-medium, :root .sev-low, :root[data-theme="dark"] .sev-high, :root[data-theme="dark"] .sev-medium, :root[data-theme="dark"] .sev-low,
-:root:not([data-theme="light"]) .sev-high, :root:not([data-theme="light"]) .sev-medium, :root:not([data-theme="light"]) .sev-low { --svb:color-mix(in srgb, var(--sv) 18%, #FFFFFF); }
-/* No yellow (user rule 2026-12-02): 규칙 badge/graph node and medium severity off the yellow hue. */
-:root .t-court, :root[data-theme="dark"] .t-court { --tb:#E6E6E6; --tt:#111111; --tl:#111111; }
-:root .sev-medium, :root[data-theme="dark"] .sev-medium { --sv:#C2410C; }
 </style>
 
 <header class="topbar"><div class="topbar-inner">
@@ -700,17 +734,19 @@ dialog::backdrop { background:rgba(17,17,17,.55); }
   <div class="top-actions">
     <span class="sync-state" id="syncState">자료 불러오는 중…</span>
     <span class="sync-state ai-only" id="aiState">Claude 확인 중…</span>
-    <button type="button" class="ghost small" id="guideBtn">📘 설명서</button>
     <button type="button" class="ghost small" id="keysBtn" title="F1">단축키</button>
     <button type="button" class="secondary small ai-only" id="updBtn" hidden>DB 업데이트</button>
     <button type="button" class="secondary small gw-only" id="gwLogin" hidden>로그인</button>
-    <button type="button" class="secondary small" id="settingsBtn">설정</button>
   </div>
 </div></header>
 <nav class="page-nav" aria-label="화면"><div class="page-nav-inner" role="tablist">
-  <button type="button" role="tab" data-page="search" aria-selected="true" id="pageSearchTab">🔎 법령 검색 · Claude에게 묻기</button>
-  <button type="button" role="tab" data-page="graph" aria-selected="false">🕸 법령 연계도</button>
-  <button type="button" role="tab" data-page="compare" aria-selected="false">📑 법령 비교</button>
+  <span class="rail-tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/></svg></span>
+  <button type="button" role="tab" data-page="search" aria-selected="true" id="pageSearchTab" title="법령 검색 · Claude에게 묻기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>법령 검색</span></button>
+  <button type="button" role="tab" data-page="graph" aria-selected="false" title="법령 연계도"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>법령 연계</span></button>
+  <button type="button" role="tab" data-page="compare" aria-selected="false" title="법령 비교"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M10 9.5v10"/></svg><span>법령 비교</span></button>
+  <span class="rail-sp"></span>
+  <button type="button" id="guideBtn" title="설명서"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></svg><span>도움말</span></button>
+  <button type="button" id="settingsBtn" title="설정"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.4 2.8-.7.7 2.8 2.4 1.6-1.4 2.6 1.4 2.6-2.4 1.6-.7 2.8-2.8-.7L12 21.2l-1.6-2.4-2.8.7-.7-2.8-2.4-1.6L5.9 12 4.5 9.4l2.4-1.6.7-2.8 2.8.7z"/></svg><span>설정</span></button>
 </div></nav>
 <main class="main-wrap">
   <h1 class="vh">JG법령</h1>
@@ -3639,12 +3675,14 @@ ctx.addEventListener("keydown", (e) => {
 
 
 /* ---------------------------------------------------------------- frozen top, scroll buttons, ask bar */
+// height the page tabs take at the top: none when they are the fixed left rail (wide screens)
+function railH() { const n = $(".page-nav"); return !n || getComputedStyle(n).position === "fixed" ? 0 : n.offsetHeight; }
 (() => {
   const top = $("#stickyTop"), root = document.documentElement;
   // the frozen block of the page that is showing (search: #stickyTop, graph/compare: their control panel)
   const frozen = () => (S.page === "graph" ? $("#graphStick") : S.page === "compare" ? $("#cmpPick") : top);
   const measure = () => {
-    const nav = $(".page-nav") ? $(".page-nav").offsetHeight : 0;          // the page tabs stay on top too
+    const nav = railH();                                                   // the page tabs stay on top too (0 as a left rail)
     root.style.setProperty("--nav-h", nav + "px");
     root.style.setProperty("--top-h", ($(".topbar") ? $(".topbar").offsetHeight : 0) + "px");
     root.style.setProperty("--sticky-h", nav + frozen().offsetHeight + "px");
@@ -3689,7 +3727,7 @@ ctx.addEventListener("keydown", (e) => {
   const keep = () => { if (top.classList.contains("stuck") && full) top.style.marginBottom = Math.max(0, full - top.offsetHeight) + "px"; };
   if (window.ResizeObserver) new ResizeObserver(keep).observe(top);
   if (window.IntersectionObserver) new IntersectionObserver(([e]) => setStuck(!e.isIntersecting),
-    { rootMargin: `-${$(".page-nav") ? $(".page-nav").offsetHeight : 0}px 0px 0px 0px` }).observe($("#stickSentinel"));
+    { rootMargin: `-${railH()}px 0px 0px 0px` }).observe($("#stickSentinel"));
   const btns = $("#scrollBtns");
   const place = () => {
     const max = root.scrollHeight - innerHeight;
@@ -3788,7 +3826,7 @@ function showPage(page) {
 }
 document.querySelectorAll("[data-page]").forEach((b) => b.onclick = () => showPage(b.dataset.page));
 if (PUBLIC) {
-  $("#pageSearchTab").textContent = "🔎 법령 검색";
+  $("#pageSearchTab").title = "법령 검색";
   $(".brand-text small").textContent = "국가법령정보센터 자료 검색";
   $(".ext-notice p").innerHTML = "이 페이지의 법령·판례·해석례·재결례·행정규칙·자치법규는 <b>국가법령정보센터</b> OPEN API에서 받은 자료입니다. 업무 참고용이며 법적 효력이 없으니, 실제 업무에서는 원문과 시행일을 반드시 확인하세요.";
   $("#q").placeholder = "법령 이름·낱말로 검색 (예: 수의계약, 공유재산)";
