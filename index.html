@@ -1505,8 +1505,11 @@ function updDate() {
   const d = new Date(raw);
   return isNaN(d) ? String(raw).slice(0, 10) : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
+// Laws are updated automatically (lawsAsOf); the cases and ordinances keep the date of the full collection (source).
+const lawDate = () => (S.index.lawsAsOf || S.index.source || S.index.built || "").slice(0, 10);
 function showDates() {
-  $("#syncState").textContent = `자료 ${(S.index.source || S.index.built || "").slice(0, 10)} 기준 · DB 업데이트 ${updDate()}`;
+  $("#syncState").textContent = `${S.index.lawsAsOf ? "법령" : "자료"} ${lawDate()} 기준 · DB 업데이트 ${updDate()}`;
+  $("#syncState").title = S.index.lawsAsOf ? `판례·행정심판례·법령해석례·행정규칙·자치법규는 ${dbDate()} 기준입니다` : "";
   renderNotice();
 }
 function crc32(bytes) { let c = 0xffffffff; for (let i = 0; i < bytes.length; i++) c = CRC[(c ^ bytes[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
@@ -1847,7 +1850,7 @@ function renderNotice() {
   }
   if (S.loading) { el.innerHTML = S.loading; return; }
   if (!S.index) { el.textContent = ""; return; }
-  el.textContent = `국가법령정보센터에서 받은 DB(자료 ${(S.index.source || S.index.built || "").slice(0, 10)} 기준 · DB 업데이트 ${updDate()})에서 찾습니다. 실제 업무에서는 원문과 적용 시행일을 반드시 확인하세요.`;
+  el.textContent = `국가법령정보센터에서 받은 DB(${S.index.lawsAsOf ? `법령 ${lawDate()} · 판례 등 ${dbDate()}` : `자료 ${dbDate()}`} 기준 · DB 업데이트 ${updDate()})에서 찾습니다. 실제 업무에서는 원문과 적용 시행일을 반드시 확인하세요.`;
   const u = UPD.commits && UPD.commits[0];
   if (u) {
     el.insertAdjacentHTML("beforeend", ` <span class="upd-line">· 최근 법령 업데이트 ${esc(updDay(u.at))}${updCount(u.msg) ? ` (${esc(updCount(u.msg))})` : ""}
@@ -2568,7 +2571,7 @@ function lawHtml(L) {
     <button role="tab" data-dt="source" aria-selected="${S.detailTab === "source"}">출처와 날짜</button></nav>`;
   if (S.detailTab === "source") return `<div class="law-main">${head}<div class="reader-content">${sourceTable([
     ["출처", "국가법령정보센터 OPEN API (JG법령수집으로 받음)"], ["법령일련번호", esc(L.mst)], ["소관부처", esc(L.ministry || "-")],
-    ["시행일", esc(L.effective || "확인 필요")], ["자료 기준", esc((S.index.source || S.index.built || "").slice(0, 10))],
+    ["시행일", esc(L.effective || "확인 필요")], ["자료 기준", esc(lawDate())],
     ["원문", `<a href="${ORIGINAL.law(L.mst)}" target="_blank" rel="noopener noreferrer">국가법령정보센터 원문 ↗</a>`]])}</div></div>`;
   if (!d) return `<div class="law-main">${head}<p class="empty">조문 불러오는 중…</p></div>`;
   const fc = compact(S.lawFind);
