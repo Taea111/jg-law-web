@@ -329,6 +329,11 @@ button.filter-chip {padding:6px 14px;min-height:36px;font-size:14px;}
 .panel {background:var(--surface-100);border:1px solid var(--line);border-radius:12px;min-width:0;}
 .result-panel {overflow:hidden;}
 .result-panel h2 {font-size:17px;font-weight:700;padding:16px 20px;margin:0;border-bottom:1px solid var(--line);}
+.list-head {display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);}
+.list-head h2 {flex:1 1 auto;border-bottom:0;}
+.list-sort {display:flex;align-items:center;gap:7px;margin:8px 16px 8px auto;font-size:13px;color:var(--ink-muted);white-space:nowrap;}
+.list-sort[hidden] {display:none;}
+.list-sort select {min-height:34px;border:1px solid var(--line);border-radius:12px;padding:3px 10px;background:var(--surface-100);color:inherit;font-size:13px;}
 .result-panel h2 span {font-size:15px;color:var(--brand);padding-left:8px;font-variant-numeric:tabular-nums;}
 .result-items {display:flex;flex-direction:column;padding:7px;gap:4px;max-height:calc(100dvh - 140px);overflow-y:auto;}
 .result-row {display:flex;align-items:flex-start;gap:8px;}
@@ -782,7 +787,8 @@ dialog::backdrop { background:rgba(23,35,59,.45); }
   </div>
   <div class="workspace">
     <section class="panel result-panel" aria-label="검색 결과">
-      <h2 id="listTitle">결과 <span></span></h2>
+      <div class="list-head"><h2 id="listTitle">결과 <span></span></h2>
+        <label class="list-sort" id="listSortBox" hidden>정렬 <select id="listSort"></select></label></div>
       <div class="list-busy" id="listBusy" role="status" aria-live="polite" hidden></div>
       <div id="listNote"></div>
       <div class="result-items" id="list"></div>
@@ -1706,7 +1712,7 @@ const S = {
   saved: store.get("saved", []), region: {sido: "", sigungu: ""}, ordKind: "",
   prefs: store.get("prefs", {theme: "system", font: "normal"}), newPack: null,
   caseQ: "", caseBody: null,
-  favs: store.get("favs", []), sum: new Map(), listOnly: false, split: false, deep: false, deepRan: false,
+  sort: store.get("sort", ""), favs: store.get("favs", []), sum: new Map(), listOnly: false, split: false, deep: false, deepRan: false,
 };
 const MAX_PICK = 6;
 
@@ -2162,7 +2168,7 @@ function ordinItem(r) { return {type: "case", kind: "ordin", id: r[0], row: r, s
 function autoOpen() {
   // After a search only the results show (with a short summary); a click opens one beside them.
   if (S.listOnly) { renderReader(); return; }
-  const first = S.results[0];
+  const first = resultPool()[0];
   if (first && (!S.chosen || !S.results.some((r) => r.type === S.chosen.type && (r.mst || r.id) === S.chosen.id))) {
     if (first.type === "law") openLaw(first.mst, false); else openCase(first.kind, first.id, false);
   } else renderReader();
@@ -2171,6 +2177,7 @@ function autoOpen() {
 /* ---------------------------------------------------------------- result list */
 function renderList() {
   const list = $("#list");
+  $("#listSortBox").hidden = S.results.length < 2;
   queueMicrotask(renderLayout);
   const mixed = S.results.some((r) => r.type === "law") && S.results.some((r) => r.kind === "ordin");
   const title = S.selected.length ? "선택한 법령" : mixed ? "관련 법령·자치법규" : S.results.length && S.results[0].type === "law" ? (S.kind === "all" ? "관련 법령" : "법령") : "결과";
@@ -2247,7 +2254,34 @@ function renderList() {
   fillSummaries(items);
 }
 function itemType(it) { return it.type === "law" ? lawType(it.L) : it.kind === "ordin" ? "자치법규" : ""; }
-function resultPool() { return S.typeFilter ? S.results.filter((it) => { const k = itemType(it); return k === S.typeFilter || (!k && S.typeFilter !== "자치법규"); }) : S.results; }
+// The results as shown: type chip, then the chosen order. S.results itself keeps the relevance order (AI reads it).
+function resultPool() {
+  const pool = S.typeFilter ? S.results.filter((it) => { const k = itemType(it); return k === S.typeFilter || (!k && S.typeFilter !== "자치법규"); }) : S.results;
+  return sortResults(pool, S.sort);
+}
+const SORTS = [["", "관련순"], ["new", "최신순"], ["old", "오래된순"], ["name", "이름순"]];
+const koCompare = new Intl.Collator("ko", {numeric: true}).compare;
+const itemName = (it) => String((it.type === "law" ? it.L.title : it.row[1]) || "");
+// 법령·행정규칙·자치법규: 시행일, 사례: the date shown in the list -> "YYYYMMDD"; "" when the record has no usable date.
+function itemDate(it) {
+  const raw = it.type === "law" ? it.L.effective : it.kind === "ordin" ? it.row[6] : it.row[3];
+  const d = String(raw || "").replace(/\D/g, "");
+  if (d.length !== 8) return "";
+  let y = +d.slice(0, 4);
+  if (y > 4200 && y < 4400) y -= 2333;         // old cases are dated in 단기 (4292 = 1959)
+  return y >= 1800 && y < 2200 ? y + d.slice(4) : "";   // 9999-12-31 = no date set
+}
+function sortResults(items, mode) {
+  if (mode === "name") return items.map((it) => [itemName(it), it]).sort((a, b) => koCompare(a[0], b[0])).map((x) => x[1]);
+  if (mode !== "new" && mode !== "old") return items;
+  const dir = mode === "new" ? -1 : 1;   // undated records stay last in both directions; ties keep the relevance order
+  return items.map((it) => [itemDate(it), it])
+    .sort(([a], [b]) => (!a || !b ? (a ? -1 : b ? 1 : 0) : a < b ? -dir : a > b ? dir : 0)).map((x) => x[1]);
+}
+if (!SORTS.some(([k]) => k === S.sort)) S.sort = "";
+$("#listSort").innerHTML = SORTS.map(([k, label]) => `<option value="${k}">${label}</option>`).join("");
+$("#listSort").value = S.sort;
+$("#listSort").onchange = (e) => { S.sort = e.target.value; store.set("sort", S.sort); S.shown = 80; renderList(); $("#list").scrollTop = 0; };
 // The rough content of a result (제1조 목적), read in the background for the results on screen.
 function purposeOf(arts) {
   const a = (arts || []).find(([h]) => /목적/.test(h || "")) || (arts || []).find(([h, t]) => !/^(제\d+(장|절|편)|부칙)/.test(h || "") && cleanArticle(h, t));
@@ -3158,6 +3192,7 @@ function guideHtml() {
       <li>처음에는 <b>결과만 넓게</b> 보이고, 카드마다 그 법령의 목적(제1조) 같은 대략적인 내용이 나옵니다. 카드를 누르면 지금처럼 결과와 본문이 나란히 보이고, [⤢ 결과만 보기]로 다시 넓힙니다.</li>
       <li>조문 내용까지 찾으려면 결과 위 <b>[📄 조문 내용에서도 찾기]</b>를 누르세요. 이름에 맞는 법령이 없으면 조문 내용에서 바로 찾습니다. <span class="type-label">조문 10</span>은 검색어가 든 조문 수입니다.</li>
       <li>결과 위 종류 칩(법률·시행령·시행규칙·자치법규)을 누르면 그 종류만 봅니다.</li>
+      <li>결과 오른쪽 위 <b>정렬</b>에서 <b>관련순 · 최신순 · 오래된순 · 이름순</b>을 고릅니다. 날짜는 법령·행정규칙·자치법규는 시행일, 판례·행정심판례·해석례는 목록에 보이는 날짜 기준이고, 날짜가 없는 자료는 맨 뒤에 나옵니다.</li>
       <li>검색창 옆 <b>🔖</b>를 누르면 <b>검색어</b>가 저장되어 검색창 아래에 버튼으로 남습니다. <b>법령</b>을 즐겨찾기하려면 결과나 본문의 <b>☆ 즐겨찾기</b>를 누르세요(14번).</li></ul>`)}
     ${sec("3. 자료 종류와 법령 필터", `<ul><li><b>종류 탭</b>(전체 · 법령 · 판례 · 행정심판례 · 법령해석례 · 행정규칙 · 자치법규)으로 찾을 자료를 고릅니다. ‘전체’는 관련 법령을 보여 주고, 맞는 법령이 없으면 사례를 바로 보여 줍니다.</li>
       <li><b>법령 필터</b>: [+ 법령 추가]를 눌러 법령을 체크하고 <b>[확인]</b>을 누르면 <b>그 법령들 안에서만</b> 찾습니다(🔒 표시). Claude에게 묻기도 그 법령들 안에서만 찾습니다. 칩을 눌러 넣고 빼고, [전체 법령]을 누르면 풀립니다.</li>
@@ -3647,7 +3682,7 @@ document.addEventListener("contextmenu", (e) => {
   }
   const btn = e.target.closest(".result");
   if (btn) {
-    const it = S.results[+btn.dataset.i];
+    const it = resultPool()[+btn.dataset.i];
     items.push(["열기", "Enter", () => btn.click()]);
     if (it.type === "law") {
       items.push([isTicked(it.mst) ? "체크 해제" : "체크(함께 찾기)", "Ctrl+클릭", () => tickLaw(it.mst)]);
